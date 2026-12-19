@@ -273,6 +273,19 @@ the whole brief.
   system-wide") — if a command's start path isn't under the project root, don't
   run it. If a workspace-internal lookup finds nothing, the answer is to ask
   where the file lives, never to widen the search outside the workspace.
+- **The same boundary applies to writes: never create, edit or delete anything
+  outside the project root.** The rule above stops reads; this one stops writes, and
+  both are unconditional. `~/.local`, `~/bin`, dotfiles and tool config dirs are off
+  limits even when a duplicate, a stale comment or an unused script there looks like
+  obvious cleanup — I maintain that side myself. Anything the project needs (scripts,
+  Dockerfiles, C sources for host helpers) lives under the project root; what belongs
+  in a home directory is a *pointer* (a symlink) into the repo, never a copy or an
+  edit. If a file outside the root genuinely must change, name the path and ask first.
+  (2026-12-20: in `cpm86-crossdev` an agent read files under
+  `~/.local/share/crossdev-host-tools/`, then "tidied" them — reverted a comment edit
+  it had no reason to make and deleted a script it judged unused. Both had to be
+  restored. The read bullet above should have stopped the read; nothing at all covered
+  the write.)
 - **Search the WHOLE workspace before fetching anything from the internet.**
   Before downloading, cloning, or re-creating any external asset (manual, PDF,
   dataset, tarball, reference file), search the entire project root by filename
